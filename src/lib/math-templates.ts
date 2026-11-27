@@ -1,0 +1,187 @@
+import type { MathTemplate } from '@/types/math';
+
+export const TEMPLATE_CATEGORIES = [
+  'Algebra',
+  'Geometry',
+  'Calculus',
+  'Analysis',
+  'Trigonometry',
+  'Probability',
+  'Physics',
+] as const;
+
+export const MATH_TEMPLATES: MathTemplate[] = [
+  {
+    id: 'quadratic-formula',
+    name: 'Quadratic formula',
+    latex: 'x=\\frac{-b\\pm\\sqrt{b^{2}-4ac}}{2a}',
+    category: 'Algebra',
+    description: 'Roots of a quadratic equation ax² + bx + c = 0.',
+  },
+  {
+    id: 'binomial-theorem',
+    name: 'Binomial theorem',
+    latex: '(x+y)^{n}=\\sum_{k=0}^{n}\\binom{n}{k}x^{n-k}y^{k}',
+    category: 'Algebra',
+    description: 'Expansion of a binomial raised to a power.',
+  },
+  {
+    id: 'matrix-multiplication',
+    name: 'Matrix multiplication',
+    latex:
+      '\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}\\begin{pmatrix} e & f \\\\ g & h \\end{pmatrix}=\\begin{pmatrix} ae+bg & af+bh \\\\ ce+dg & cf+dh \\end{pmatrix}',
+    category: 'Algebra',
+    description: 'Product of two 2×2 matrices.',
+  },
+  {
+    id: 'determinant',
+    name: 'Determinant (2×2)',
+    latex: '\\det\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}=ad-bc',
+    category: 'Algebra',
+    description: 'Determinant of a square matrix.',
+  },
+  {
+    id: 'compound-interest',
+    name: 'Compound interest',
+    latex: 'A=P\\left(1+\\frac{r}{n}\\right)^{nt}',
+    category: 'Algebra',
+    description: 'Compound interest growth formula.',
+  },
+  {
+    id: 'pythagorean-theorem',
+    name: 'Pythagorean theorem',
+    latex: 'a^{2}+b^{2}=c^{2}',
+    category: 'Geometry',
+    description: 'Relationship between the sides of a right triangle.',
+  },
+  {
+    id: 'circle-area',
+    name: 'Area of a circle',
+    latex: 'A=\\pi r^{2}',
+    category: 'Geometry',
+    description: 'Area enclosed by a circle.',
+  },
+  {
+    id: 'sphere-volume',
+    name: 'Volume of a sphere',
+    latex: 'V=\\frac{4}{3}\\pi r^{3}',
+    category: 'Geometry',
+    description: 'Volume of a sphere with radius r.',
+  },
+  {
+    id: 'distance-formula',
+    name: 'Distance formula',
+    latex: 'd=\\sqrt{(x_{2}-x_{1})^{2}+(y_{2}-y_{1})^{2}}',
+    category: 'Geometry',
+    description: 'Distance between two points in the plane.',
+  },
+  {
+    id: 'power-rule',
+    name: 'Power rule',
+    latex: '\\frac{d}{dx}x^{n}=nx^{n-1}',
+    category: 'Calculus',
+    description: 'Derivative of a power of x.',
+  },
+  {
+    id: 'product-rule',
+    name: 'Product rule',
+    latex: "(fg)'=f'g+fg'",
+    category: 'Calculus',
+    description: 'Derivative of a product of two functions.',
+  },
+  {
+    id: 'quotient-rule',
+    name: 'Quotient rule',
+    latex: '\\frac{d}{dx}\\left(\\frac{f}{g}\\right)=\\frac{f\'g-fg\'}{g^{2}}',
+    category: 'Calculus',
+    description: 'Derivative of a quotient of two functions.',
+  },
+  {
+    id: 'integration-by-parts',
+    name: 'Integration by parts',
+    latex: '\\int u\\,dv=uv-\\int v\\,du',
+    category: 'Calculus',
+    description: 'Technique for integrating products of functions.',
+  },
+  {
+    id: 'fundamental-theorem',
+    name: 'Fundamental theorem of calculus',
+    latex: '\\int_{a}^{b} f\'(x)\\,dx=f(b)-f(a)',
+    category: 'Calculus',
+    description: 'Links definite integrals and antiderivatives.',
+  },
+  {
+    id: 'euler-identity',
+    name: "Euler's identity",
+    latex: 'e^{i\\pi}+1=0',
+    category: 'Analysis',
+    description: 'The most beautiful equation in mathematics.',
+  },
+  {
+    id: 'fourier-transform',
+    name: 'Fourier transform',
+    latex: '\\hat{f}(\\omega)=\\int_{-\\infty}^{\\infty} f(x)e^{-i\\omega x}\\,dx',
+    category: 'Analysis',
+    description: 'Decomposes a function into its frequencies.',
+  },
+  {
+    id: 'taylor-series',
+    name: 'Taylor series',
+    latex: 'f(x)=\\sum_{n=0}^{\\infty}\\frac{f^{(n)}(a)}{n!}(x-a)^{n}',
+    category: 'Analysis',
+    description: 'Power-series expansion of a function around a point.',
+  },
+  {
+    id: 'euler-formula',
+    name: "Euler's formula",
+    latex: 'e^{i\\theta}=\\cos\\theta+i\\sin\\theta',
+    category: 'Trigonometry',
+    description: 'Relates the exponential function to trig functions.',
+  },
+  {
+    id: 'law-of-cosines',
+    name: 'Law of cosines',
+    latex: 'c^{2}=a^{2}+b^{2}-2ab\\cos C',
+    category: 'Trigonometry',
+    description: 'Generalization of the Pythagorean theorem.',
+  },
+  {
+    id: 'bayes-theorem',
+    name: "Bayes' theorem",
+    latex: 'P(A\\mid B)=\\frac{P(B\\mid A)\\,P(A)}{P(B)}',
+    category: 'Probability',
+    description: 'Conditional probability between two events.',
+  },
+  {
+    id: 'normal-distribution',
+    name: 'Normal distribution',
+    latex: 'f(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}}e^{-\\frac{(x-\\mu)^{2}}{2\\sigma^{2}}}',
+    category: 'Probability',
+    description: 'Probability density of a Gaussian variable.',
+  },
+  {
+    id: 'expected-value',
+    name: 'Expected value',
+    latex: 'E(X)=\\sum_{i=1}^{n} x_{i}\\,p(x_{i})',
+    category: 'Probability',
+    description: 'Mean of a discrete random variable.',
+  },
+  {
+    id: 'newton-second-law',
+    name: "Newton's second law",
+    latex: 'F=ma',
+    category: 'Physics',
+    description: 'Force equals mass times acceleration.',
+  },
+  {
+    id: 'mass-energy-equivalence',
+    name: 'Mass–energy equivalence',
+    latex: 'E=mc^{2}',
+    category: 'Physics',
+    description: "Einstein's famous relation between mass and energy.",
+  },
+];
+
+export function getTemplateById(id: string): MathTemplate | undefined {
+  return MATH_TEMPLATES.find((template) => template.id === id);
+}
